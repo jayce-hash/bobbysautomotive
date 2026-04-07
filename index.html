@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bobby’s Automotive | Traveling Mechanic Munhall PA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Lexend:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0a84ff;
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --accent: #38bdf8;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Lexend', sans-serif;
+            font-weight: 700;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.9);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: var(--white);
+            text-transform: uppercase;
+        }
+
+        .logo span { color: var(--primary); }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            margin-left: 2rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding: 8rem 5% 5rem;
+            text-align: center;
+            background: radial-gradient(circle at top right, #1e293b 0%, #0f172a 70%);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent);
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            max-width: 900px;
+            margin-inline: auto;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-dim);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: transform 0.2s, background 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            background: #0070e0;
+        }
+
+        /* --- SERVICES / INFO --- */
+        .section {
+            padding: 5rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: border 0.3s;
+        }
+
+        .card:hover {
+            border-color: var(--primary);
+        }
+
+        .card h3 {
+            margin-bottom: 1rem;
+            color: var(--white);
+        }
+
+        .card p {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+        }
+
+        /* --- REVIEWS --- */
+        .reviews-section {
+            background: #161e2e;
+            padding: 5rem 5%;
+        }
+
+        .review-card {
+            border-left: 4px solid var(--primary);
+            padding: 1.5rem;
+            background: rgba(255,255,255,0.02);
+            margin-bottom: 1.5rem;
+        }
+
+        .rating {
+            color: #fbbf24;
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        /* --- CONTACT / FOOTER --- */
+        footer {
+            padding: 5rem 5% 2rem;
+            background: #000;
+            text-align: center;
+        }
+
+        .contact-box {
+            background: var(--primary);
+            color: white;
+            padding: 4rem 2rem;
+            border-radius: 24px;
+            margin-bottom: 4rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            text-align: left;
+            border-top: 1px solid #333;
+            padding-top: 3rem;
+        }
+
+        .footer-col h4 { margin-bottom: 1.5rem; color: var(--white); }
+        .footer-col p { color: var(--text-dim); font-size: 0.9rem; margin-bottom: 0.5rem; }
+
+        /* --- MOBILE RESPONSIVENESS --- */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2.8rem; }
+            .section { padding: 3rem 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Bobby’s <span>Automotive</span></div>
+        <div class="nav-links">
+            <a href="#services">Services</a>
+            <a href="#about">About</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <span class="badge">Professional Traveling Mechanic</span>
+        <h1>Master Auto Repair That Comes To You.</h1>
+        <p>Expert diagnostics, tune-ups, and repair services delivered to your driveway in Munhall, Pennsylvania.</p>
+        <div class="cta-group">
+            <a href="tel:4129440836" class="btn btn-primary">Call (412) 944-0836</a>
+            <a href="#services" class="btn btn-secondary">View Services</a>
+        </div>
+    </header>
+
+    <section id="services" class="section">
+        <div style="text-align: center; max-width: 700px; margin: 0 auto;">
+            <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Mechanical Excellence</h2>
+            <p style="color: var(--text-dim);">Bobby brings the shop to your doorstep, providing high-quality parts and same-day estimates.</p>
+        </div>
+        
+        <div class="grid">
+            <div class="card">
+                <h3>Auto Tune-Up</h3>
+                <p>Comprehensive engine performance checks, spark plug replacement, and fluid optimization to keep your vehicle running smoothly.</p>
+            </div>
+            <div class="card">
+                <h3>Mobile Diagnostics</h3>
+                <p>Advanced electronic diagnostics to identify check engine lights and performance issues without the tow truck fee.</p>
+            </div>
+            <div class="card">
+                <h3>Exhaust & Repair</h3>
+                <p>Specialized custom exhaust work, muffler repairs, and general mechanical maintenance at competitive rates.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="reviews" class="reviews-section">
+        <div class="section">
+            <h2 style="margin-bottom: 3rem;">Trusted by the Community</h2>
+            <div class="grid">
+                <div class="review-card">
+                    <span class="rating">★★★★★</span>
+                    <p>"Extremely fast and helpful. Fixed the muffler right then and there. Great price too!"</p>
+                    <small style="color: var(--text-dim); margin-top: 1rem; display: block;">— Pat L.</small>
+                </div>
+                <div class="review-card">
+                    <span class="rating">★★★★★</span>
+                    <p>"Bobby is the best mechanic I have ever dealt with. Kind, courteous, and fixed the same day."</p>
+                    <small style="color: var(--text-dim); margin-top: 1rem; display: block;">— Tim A.</small>
+                </div>
+                <div class="review-card">
+                    <span class="rating">★★★★★</span>
+                    <p>"Professional, honest, and knows how to fix cars. Bobby is reasonably priced and affordable."</p>
+                    <small style="color: var(--text-dim); margin-top: 1rem; display: block;">— Tamar S.</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <div class="contact-box">
+            <h2 style="font-size: 3rem; margin-bottom: 1rem;">Ready to get back on the road?</h2>
+            <p style="margin-bottom: 2rem; opacity: 0.9;">Book your traveling mechanic today. Fast service, fair pricing.</p>
+            <a href="tel:4129440836" class="btn" style="background: white; color: var(--primary);">Call Now</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Bobby’s Automotive</h4>
+                <p>5.0 Google Rated Service</p>
+                <p>Munhall, Pennsylvania</p>
+            </div>
+            <div class="footer-col">
+                <h4>Location</h4>
+                <p>Ravine St</p>
+                <p>Munhall, PA 15120</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <p>(412) 944-0836</p>
+                <p>Available for Roadside & On-Site Repair</p>
+            </div>
+        </div>
+        <p style="margin-top: 4rem; font-size: 0.8rem; color: #555;">&copy; 2026 Bobby’s Automotive Traveling Mechanic. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
